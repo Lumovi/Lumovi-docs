@@ -560,6 +560,8 @@ Reports are <span className="lumovi-status critical">2 critical</span> when they
 
 An ExposedSecretReport's line where Trivy found each secret (`report.secrets.match`) is never shown or handed on: Trivy stars the secret, not what's around it. Its file [withholds](/reference/plugin-format#param-withholds) it, so it's out of the YAML tab, lists and AI assistants' reads, and Lumovi doesn't edit such a report whole. See the plugin's own words on the report's YAML tab.
 
+Each report is also listed in the detail of what it's about, under [Objects that point here](/explore/details#objects-that-point-here), with its status. A vulnerability or exposed-secret report says its container: "VulnerabilityReport · the api container". RBAC reports are listed in their role's detail. The worst of a workload's vulnerability, misconfiguration and exposed-secret reports, critical or high, is in the [Findings column](/explore/workloads#findings) of Lumovi's workload lists, and a Deployment's include those of the ReplicaSets it runs. For both, Lumovi lists Trivy's report kinds by the labels Trivy gives them (`trivy-operator.resource.kind` and `trivy-operator.resource.name`), as you: beside an object you open, in its namespace, and for the workload lists, in the whole cluster where you may, or else in the namespaces you're looking at.
+
 Trivy's plugin draws a page and a tab of its own, with its [code](/custom-resources/plugins#pages-drawn-by-a-plugin’s-code):
 
 - **Security**: what to fix first. Four tiles: critical and high vulnerabilities, each with how many have a fix and in how many workloads; exposed secrets, with how many images; and misconfigured resources. Critical and High open the vulnerabilities by workload, filtered to that severity. Below them:
