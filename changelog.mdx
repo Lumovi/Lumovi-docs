@@ -7,6 +7,29 @@ rss: true
 
 Lumovi follows [semantic versioning](https://semver.org): a fix is a patch release, anything new a minor one, and a change that breaks how people use it a major one. Every release, with its installers and checksums, is on [GitHub](https://github.com/Lumovi/Lumovi/releases). The full record is in [CHANGELOG.md](https://github.com/Lumovi/Lumovi/blob/main/CHANGELOG.md).
 
+<Update label="November 28, 2026" description="1.24.0" tags={["Desktop app", "In your cluster"]}>
+  ## Security fixes
+
+  - **The desktop app runs on Electron 44.9.3**, with Chromium 152.0.7977.167 and the fixes Electron has brought back from Chromium, V8 and the libraries they use since 44.7.2, and with Electron's mitigation for the compromised eMudhra intermediate certificates (GHSA-jr5w-w6x2-84p9). Lumovi in your cluster doesn't run on Electron, and is unchanged by it.
+
+  ## Plugins
+
+  - **An object's detail lists what points at it.** A plugin's link can be listed where it leads: under **Objects that point here** on the Overview of the object it names, grouped by plugin, worst first, each with its kind, what it's about and its status. See [Objects that point here](/explore/details#objects-that-point-here) and [Listed where they lead](/reference/plugin-format#listed-where-they-lead).
+  - **Workloads' lists say what a plugin's reports found**, in a **Findings** column with the worst of them, critical or a warning, each of them under a pointer. See [Findings](/explore/workloads#findings) and [Counting against a workload](/reference/plugin-format#counting-against-a-workload).
+  - **Trivy Operator's plugin has a Security page** of what to fix first, and a **Vulnerabilities** tab on each VulnerabilityReport. Its reports are listed in the detail of what they're about, and the worst of a workload's vulnerability, misconfiguration and exposed-secret reports is in its Findings. See [Trivy](/custom-resources/included-plugins#trivy).
+
+  ## YAML and Helm
+
+  - **Find in YAML and diffs.** <kbd>⌘</kbd><kbd>F</kbd> (Ctrl+F) finds in every YAML view, read-only ones too, and in every diff, its folded lines included, with **Find** in the toolbars over YAML. Only what's shown is found: a Secret's hidden values never are. See [Finding in YAML and diffs](/reference/keyboard-shortcuts#finding-in-yaml-and-diffs).
+  - **An install's or upgrade's review hides Secrets' values** until **Reveal values**, as a rollback's does. See [Install a chart](/helm/install).
+
+  ## Fixed
+
+  - **Searching in an editor in the dark theme.** The editors' search was white fields and buttons with text that barely showed. It's now the same find bar as the YAML views, in both themes, with **Replace** and **Replace all**.
+
+  [Release notes](https://github.com/Lumovi/Lumovi/releases/tag/v1.24.0)
+</Update>
+
 <Update label="October 24, 2026" description="1.23.2" tags={["In your cluster"]}>
   ## Security fixes
 
