@@ -55,7 +55,7 @@
     "primary": {
       "type": "button",
       "label": "Download",
-      "href": "https://lumovi.dev/#download"
+      "href": "https://lumovi.dev/download"
     }
   },
   "navigation": {
@@ -295,7 +295,7 @@
         "header": "Lumovi",
         "items": [
           { "label": "Website", "href": "https://lumovi.dev" },
-          { "label": "Download", "href": "https://lumovi.dev/#download" },
+          { "label": "Download", "href": "https://lumovi.dev/download" },
           { "label": "Releases", "href": "https://github.com/Lumovi/Lumovi/releases" }
         ]
       },
