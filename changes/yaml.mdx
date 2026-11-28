@@ -37,7 +37,7 @@ The equivalent command is `kubectl edit`, with the object, its namespace and the
 ## In the editor
 
 - The YAML must describe a single object.
-- The editor has search and undo, and <kbd>Tab</kbd> indents.
+- The editor has find and replace (<kbd>⌘</kbd><kbd>F</kbd>, or **Find** in its toolbar) and undo, and <kbd>Tab</kbd> indents. The review's diff can be searched the same way. See [Finding in YAML and diffs](/reference/keyboard-shortcuts#finding-in-yaml-and-diffs).
 - <kbd>Esc</kbd> doesn't close the panel while you're editing, so you won't lose your change by accident. The panel stays on the **YAML** tab until you apply or cancel.
 - Your edit applies to the version you started from, even while the panel refreshes around you.
 - In YAML, viewed or edited, a character you can't see, or one that would turn a line round, shows as a placeholder, never as itself. The YAML is often the cluster's, and such a character in a value could make a line read as something it isn't.

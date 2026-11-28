@@ -52,7 +52,7 @@ Open a release in **Helm releases** (<kbd>G</kbd> then <kbd>H</kbd>), and use **
   <Step title="Review">
     Press **Review**, or <kbd>⌘</kbd><kbd>S</kbd> in the editor (Ctrl+S on Windows and Linux). Lumovi checks the values are valid YAML, then runs the upgrade as a server-side dry run: Helm renders the chart and the API server validates every object, but nothing changes.
 
-    You see **The cluster accepts it**, how many lines of the manifest change, the diff, and the notes the chart would print. If the cluster refuses something, you see what it said instead.
+    You see **The cluster accepts it**, how many lines of the manifest change, the diff, with each Secret's values masked until **Reveal values**, and the notes the chart would print. If the cluster refuses something, you see what it said instead.
   </Step>
   <Step title="Upgrade">
     Press **Upgrade** to run it for real, or **Back to editing** to change something. The notification and the [Activity](/changes/undo-and-activity) log record the command.
