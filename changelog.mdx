@@ -7,6 +7,34 @@ rss: true
 
 Lumovi follows [semantic versioning](https://semver.org): a fix is a patch release, anything new a minor one, and a change that breaks how people use it a major one. Every release, with its installers and checksums, is on [GitHub](https://github.com/Lumovi/Lumovi/releases). The full record is in [CHANGELOG.md](https://github.com/Lumovi/Lumovi/blob/main/CHANGELOG.md).
 
+<Update label="November 29, 2026" description="1.24.2" tags={["Desktop app", "In your cluster"]}>
+  ## Security fixes
+
+  **A Secret's values could show where Lumovi masks them.** A Helm release's **Manifest** tab, the manifests its **History** compares and a rollback's changes have shown each Secret's values masked until **Reveal values** since 1.23.0, and an install's or upgrade's review has since 1.24.0. Lumovi didn't always read a manifest as Helm and Kubernetes do, so a Secret written in some uncommon ways showed some or all of its values:
+
+  - **Read as a Secret only by Kubernetes (1.23.0 to 1.24.1).** A Secret whose kind came from a YAML merge key (`<<:`) or a tag; a template saved as UTF-16; a line ended by a character Kubernetes reads as a line's end and Lumovi didn't; or an item of a `SecretList`, or of a list of kind `Secret`, that gives no kind of its own.
+  - **Value lines that looked like names (1.23.0 to 1.24.1).** Where Lumovi masked a Secret's document whole, it kept lines that looked like its kind, its apiVersion or its name, even where they were lines of a value written across several lines.
+  - **Where one document ends and the next begins (1.23.0 to 1.24.1, only for a release Helm 3.6 or older installed or upgraded through a post-renderer).** Helm, Kubernetes and Lumovi didn't always split a manifest at the same lines: a Secret written whole on a marker line, after `--- `, or a line of a Secret's value starting with `---` and an uncommon space character, such as a no-break space. Kubernetes installed a Secret there that Lumovi didn't read as one, and Lumovi showed its values. Only a post-renderer's output, stored as it was written, could hold such a manifest: Helm 3.7 and later refuse it, and Helm 4 refuses it or writes its documents back, each after a marker of its own.
+
+  Only people whose access already shows Secrets' values saw these manifests: where your access shows only a Secret's keys, or hides them, the server sends no manifests. The values were shown on screen, and sent nowhere else.
+
+  Lumovi now splits a manifest and reads each document as Helm and Kubernetes do, and checks that every line a Secret's value is written on is masked. Where they'd split it differently, or a document can't be read plainly, it's hidden whole, with at most the lines that name it left, and a comment saying so, until **Reveal values**.
+
+  **An approval didn't show that a Secret's value changes.** From 1.18.0 to 1.24.1, a change an AI assistant asked for that changed only a Secret's values showed no changed line in its review, and its new values showed only in the manifest the assistant gave, folded below it. A changed value is now a changed line, `(changed, hidden by Lumovi)`, and an added or removed key a line of its own, with neither value: the diff shows no value, as before. See [The approval dialog](/assistants/approvals#the-approval-dialog).
+
+  ## Changed
+
+  - **The manifest an AI assistant gives hides Secrets' values.** A change an assistant asks for shows the manifest it gave with each Secret's values masked until **Reveal values**. See [The approval dialog](/assistants/approvals#the-approval-dialog).
+
+  ## Fixed
+
+  - **Quitting during a Helm install or upgrade.** Quitting while Lumovi was still checking the change, before helm itself ran, asked nothing. It now asks first, as it does once helm runs. A chart on your computer says what it's still missing as soon as it's read again after **Download dependencies**, without waiting for helm lint, and a failed download's message goes as soon as another starts.
+  - **What a plugin may do, from its page.** The Plugins page opened scrolled down to the plugin's row, its intro and filters out of view. It now opens at its top, with its search set to the plugin and its row open. A plugin's own page no longer leaves room to scroll the page around it.
+  - **The Assistants page's words.** It said Lumovi is an MCP server. It now says Lumovi has a built-in MCP server, which any AI assistant or agent that speaks MCP can use.
+
+  [Release notes](https://github.com/Lumovi/Lumovi/releases/tag/v1.24.2)
+</Update>
+
 <Update label="November 28, 2026" description="1.24.1" tags={["Desktop app", "In your cluster"]}>
   ## Fixed
 
