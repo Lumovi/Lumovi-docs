@@ -250,7 +250,7 @@ Creates an object, or changes one, from a manifest, as `kubectl apply --server-s
 - **It tries it without forcing first.** When that fails because something else manages fields the manifest sets, the approval dialog says whose and which: "It takes fields over from what manages them (Helm, Argo CD, an autoscaler…), which may change them back: …". Such a change asks you even where the cluster allows assistants' changes.
 - **What's refused before the dry run**: "Apply one object at a time: this has 2.", "The manifest isn't valid YAML (line 3, column 5): …", and "A manifest needs apiVersion, kind and metadata.name."
 
-The approval dialog shows the manifest as the assistant gave it, under **The manifest Claude Code gave**.
+The approval dialog shows the manifest as the assistant gave it, under **The manifest Claude Code gave**, with each Secret's values masked until **Reveal values**.
 
 <ResponseField name="cluster" type="string" required />
 <ResponseField name="manifest" type="string" required>

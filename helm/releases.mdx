@@ -52,7 +52,7 @@ Click a release to open it next to the list, or move to it with <kbd>↑</kbd> <
     **Copy values** copies what's shown.
   </Tab>
   <Tab title="Manifest">
-    The YAML the release applied, as Helm rendered it, with each Secret's values masked until **Reveal values**.
+    The YAML the release applied, as Helm rendered it, with each Secret's values masked until **Reveal values**. A document Lumovi can't read plainly is hidden whole, with at most the lines that name it left, and says so in a comment: "Hidden whole: Lumovi can't tell what's secret here." The bar over the manifest says what's hidden, like "1 document hidden" or "Secrets' values and 2 documents hidden". **Reveal values** shows it as it is.
   </Tab>
   <Tab title="History">
     Every revision, newest first, with its description, chart and app version, age and status. Pick any two with **From** and **To**, and compare their **values** or their **manifest**, with lines added and removed counted.
